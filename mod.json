@@ -13,13 +13,13 @@
 
   "modrinth": {
     "project_id": "aHzaVmyo",
-    "game_versions": ["26.3"],
+    "game_versions": ["26.4"],
     "environment": "server_only_client_optional"
   },
 
   "pack": {
-    "min_format": 121,
-    "max_format": 121
+    "min_format": 129,
+    "max_format": 129
   },
 
   "resource_pack": {
