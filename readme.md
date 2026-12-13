@@ -15,7 +15,7 @@
 
 - Centralized player data storage, via ID in scoreboard and data storage, for storing and retrieving anything persistent
 
-These are not *new* features, there are already libraries that make blocks or add crafting stations. But Arbiter does it all in one place, and Arbiter wants to do them better than anything else.
+These are not *new* features, there are already libraries that make blocks or add crafting stations. But Arbiter does it all in one place, and Arbiter aims to do them better than anything else.
 
 Feature requests and issues are more than welcome! Any size or complexity.
 
@@ -37,7 +37,7 @@ These are small, but can improve quality of life if used correctly.
 
 - Arbiter's tags, one can be excluding `#arbiterlib:inanimate` to search for living entities, or checking if this block `#arbiterlib:contains_water` in it
 
-For the rest of features and information, **please visit the [`info.md` file](https://github.com/bluffcon/arbiterlib/blob/main/info.md)**
+For the rest of features and information, **please visit the [`info.md` file](https://github.com/bluffcon/arbiterlib/blob/main/info.md)**. Additionally, the **[`conventions.md` file](https://github.com/bluffcon/arbiterlib/blob/main/conventions.md)** explains some of the feature scope in better detail. 
 
 
 # Afterword

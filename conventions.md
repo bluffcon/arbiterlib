@@ -1,17 +1,17 @@
-# Conventions
+# ArbiterLib Conventions. Version r1
 
-To stay a ecosystem, Arbiter includes a set of conventions for features. They can be mandatory (you're required to follow them) and voluntary (it's best that you follow them, but it's not required).
+To stay an ecosystem, Arbiter includes a set of conventions for features. They can be mandatory (you're required to follow them) and voluntary (it's best that you follow them, but it's not required).
 
-Following these will be better for you and the end user, because conventions make sure everything is where it needs to be.
+Following these will be better for you and the end user, because conventions make sure everything is where it needs to be. This ensures your datapack will work with other tools and mods, such as [ArbiterJEI](https://modrinth.com/mod/arbiterjei/).
 
 > It's recommended to use **VSCode** and the **Datapack Helper Plus by Spyglass** extension for developing with ArbiterLib, as well as having basic datapack knowledge before starting a project
 
 # Items
 
 ## Mandatory
-1. Custom items should have a loot table. All items are defined as loot table `json`s. All items should have these components: `custom_data`, `item_name`, `item_model`, `lore`
+1. Custom items must have a loot table. All items are defined as loot table `json`s. All items must have these components: `custom_data`, `item_name`, `item_model`, `lore`
 
-2. The item's loot table should have the loot table tag `#arbiterlib:items`
+2. The item's loot table must have the loot table tag `#arbiterlib:items`
 
 3. Items must have a `custom_data` component that includes custom item id and namespace of the datapack adding it like so:
 ```json
@@ -31,6 +31,8 @@ Following these will be better for you and the end user, because conventions mak
 
 2. Appending information to the lore of items should leave the datapack name line untouched. This must be respected unless the item is added by your own datapack
 
+3. An item id can be shared if the several items are similar enough (eg. Directive slips all share an id and namespace)
+
 ## Recognized common item IDs
 Since Arbiter doesn't have tags for custom items, the solution is to give your items a common `id` that will be used by other packs.
 
@@ -49,18 +51,17 @@ Since Arbiter doesn't have tags for custom items, the solution is to give your i
 
 </details>
 
-3. An item id can be shared if the several items are similar enough (eg. Directive slips all share an id and namespace)
 
 # Crafting
 
 ## Mandatory
-1. Loot tables for custom item outputs should be formatted like `<namespace>:crafts/<item>` in the `loot_table` folder. Items must have these components defined: `item_name`, `item_model`
+1. Loot tables for custom item outputs should be formatted like `<namespace>:crafts/<item>` in the `loot_table` folder. Items must have all required components, listed above.
 
 2. Managed crafting recipes are function files tagged with `#arbiterlib:craft/workbench`. This will let ArbiterLib use your single recipe for both the preview and the crafting.
 
 3. Recipes are a function call with a macro and a condition that matches 9 slots in the workbench. Precisely slots `1, 2, 3, 10, 11, 12, 19, 20, 21`
 
-4. Managed crafting recipes call `arbiterlib:craft/workbench/craft/macro` at the end with macro arguments `namespace` (datapack namespace for output item), `loottable` (loot table pointing to `<namespace>:crafts/<item>`), `rarity` (output item rarity), `max_stack` (max item stack) and `count` (outputted amount per craft, must match the outputted item count of the loot table)
+4. Managed crafting recipes call `arbiterlib:craft/workbench/craft/macro` at the end with macro arguments `namespace` (datapack namespace for output item), `loottable` (loot table pointing to `<namespace>:crafts/<item>`, eg. `bread_pickaxe` of `arbiterlib` would point to `arbiterlib:crafts/bread_pickaxe`), `rarity` (output item rarity), `max_stack` (max item stack) and `count` (outputted amount per craft, must match the outputted item count of the loot table)
 ```js
 execute \
 if items block ~ ~ ~ container.1 bread \
@@ -95,16 +96,16 @@ run return run function arbiterlib:craft/workbench/craft/macro \
         "color": "red",
         "bold": false,
         "italic": false
-    },
+    }
 ]
 ```
 
-7. To make recipes that don't output a loot table item, call `arbiterlib:craft/workbench/craft/macro_vanilla_output` with arguments `namespace` (modid that adds this item), `item` (from `<namespace>:<item>`), `translation` (item translation string), `model` (from `<namespace>:<model>`), `max_stack` (max amount this item stacks to), `count` (added amount of item per craft)
+7. To make recipes that don't output a loot table item, call `arbiterlib:craft/workbench/craft/macro_vanilla_output` with arguments `namespace` (modid that adds this item, check in F3+H), `item` (from `<namespace>:<item>`), `translation` (item translation string), `model` (from `<namespace>:<model>`), `max_stack` (max amount this item stacks to), `count` (added amount of item per craft)
 ```js
 run return run function arbiterlib:craft/workbench/craft/macro_vanilla_output \
 {namespace: "minecraft", item: "gunpowder", translation: "item.minecraft.gunpowder", model: "gunpowder", max_stack: 64, count: 1}
 ```
-8. If your item should not show up as a viewable recipe in ArbiterJEI, include a `hide: "true"` macro argument in the function call. This will not automatically hide the item from the JEI item list however, as that is controlled by `#arbiterlib:items` loot table tag.
+8. If your item should not show up as a viewable recipe in ArbiterJEI, include a `hide: "true"` macro argument in the function call (true must be a string). This will not automatically hide the item from the JEI item list however, as that is controlled by `#arbiterlib:items` loot table tag.
 
 9. Matching ingredients is split into vanilla and Arbiter items. Vanilla items simply match the id (eg. `stick`, `bread`). For Arbiter items you should never match the vanilla item id, only the Arbiter id or id & namespace like so:
 ```js
@@ -123,13 +124,13 @@ if items block ~ ~ ~ container.3 *[custom_data~{arbiterlib:{id:"net", namespace:
 # Smelting
 
 ## Mandatory
-1. Loot tables for custom item outputs should be formatted like `<namespace>:smelts/<item>` in the `loot_table` folder. Items must have these components defined: `item_name`, `item_model`
+1. Loot tables for custom item outputs should be formatted like `<namespace>:smelts/<item>` in the `loot_table` folder. Items must have all required components, listed above.
 
 2. Smelting recipes are function files tagged with `#arbiterlib:craft/smeltery`. Unlike crafting, they're not separated into preview and output.
 
 3. Recipes are a function call with a macro and a condition that matches slot 2 in the smeltery. In the macro it matches for current heat and subtracts some from the value.
 
-4. Smelting recipes call `arbiterlib:craft/smeltery/craft/macro` at the end with macro arguments `namespace` (datapack namespace for output item), `loottable` (loot table pointing to `<namespace>:smelts/<item>`), `max_stack` (max item stack), `needed_heat` (the threshold the heat value must reach before the item smelts), `consume_heat` (amount of heat to consume after smelting, should be less than needed heat)
+4. Smelting recipes call `arbiterlib:craft/smeltery/craft/macro` at the end with macro arguments `namespace` (datapack namespace for output item), `loottable` (loot table pointing to `<namespace>:smelts/<item>`, eg. `brick` of `arbiterlib` would point to `arbiterlib:smelts/brick`), `max_stack` (max item stack), `needed_heat` (the threshold the heat value must reach before the item smelts), `consume_heat` (amount of heat to consume after smelting, should be less than needed heat)
 ```js
 execute \
 if items block ~ ~ ~ container.2 clay_ball \
@@ -137,7 +138,7 @@ run return run function arbiterlib:craft/smeltery/craft/macro \
 {namespace: "arbiterlib", loottable: "brick", max_stack: 64, needed_heat: 400, consume_heat: 100}
 ```
 
-5. Smelting fuels are defined via a `custom_data` component. A `fuel` field inside `arbiterlib` with 4 values should be present: `item_control_mode` (points to an item modified of `arbiterlib:<mode>`), `max_reachable_heat` (heat value at which, or above, this fuel will no longer add more heat), `heat` (heat to add per regular tick, aka every 4 ticks), `time` (time in regular ticks, how long will this fuel burn for), `lossless_time` (Smeltery naturally loses 1 heat per regular tick, this is time in regular ticks for how long it won't)
+5. Smelting fuels are defined via a `custom_data` component. A `fuel` field inside `arbiterlib` with 5 values should be present: `item_control_mode` (points to an item modifier of `arbiterlib:<mode>`, eg. `reduce` would be treated as `arbiterlib:reduce`), `max_reachable` (heat value at which, or above, this fuel will no longer add more heat), `heat` (heat to add per regular tick, aka every 4 ticks), `time` (time in regular ticks, how long will this fuel burn for), `lossless_time` (Smeltery naturally loses 1 heat per regular tick, this is time in regular ticks for how long it won't)
 ```json
 "custom_data": {
 	"arbiterlib": {
@@ -156,13 +157,15 @@ run return run function arbiterlib:craft/smeltery/craft/macro \
 
 # Blocks
 
+All of these are voluntary because the ArbiterLib block system is not as useful as it could be.
+
 ## Voluntary
 
 1. Blocks are item display entities tagged with `arbiterlib.block` entity tag. It will automatically add Smithed tags for you.
 
 2. Blocks should have a block base of either a motion blocking block or an invisible silent invulnerable Shulker
 
-3. It is best that you block item is a spawn egg with several pre-set values in its `entity_data` component. The `entity_data` must include a `Tags` and `data` field on the entities:
+3. It is best that your block item is a spawn egg with several pre-set values in its `entity_data` component. The `entity_data` must include a `Tags` and `data` field on the entities:
 ```json
 "entity_data": {
     "data": {
@@ -227,13 +230,13 @@ No conventions
 
 3. Data storage should be of your own, unless `arbiterlib:temp`. For any other persistent data, please create your own storage like `<namespace>:<use>`, eg. `autofisher:custom_fishing`
 
-4. Datapacks are very encouraged to use Arbiter's shared ticking functions. By using Arbiter's load and ticking functions you can fully omit the need of the user making sure the datapacks have a specific order.
+4. Datapacks should use Arbiter's shared ticking functions. By using Arbiter's load and ticking functions you can fully omit the need of the user making sure the datapacks have a specific order.
 
 5. Load functions should be tagged with `#arbiterlib:load`, and that is where all the scoreboard objectives should be created.
 
-6. Arbiter has 4 tick levels, `quick` (every 1t), `regular` (every 4t), `frequent` (every 20t), `redundant` (default every 5 seconds, modifiable per world by changing `.redundant`'s score in `arbiterlib.timer` objective). Each tick has an associated function tag, `#arbiterlib:t/<level>`, as well as a sublevel that already selected every player, `#arbiterlib:t/<level>/players`. `regular` and `redundant` have additional block tick sublevels, `#arbiterlib:t/regular/blocks` and `#arbiterlib:t/redundant/blocks`, they run as Arbiter blocks.
+6. Arbiter has 4 tick levels, `quick` (every 1t), `regular` (every 4t), `frequent` (every 20t), `redundant` (default every 5 seconds, modifiable per world by changing `.redundant`'s score in `arbiterlib.timer` objective). Each tick has an associated function tag, `#arbiterlib:t/<level>`, as well as a sublevel that's run as every player, `#arbiterlib:t/<level>/players`. `regular` and `redundant` have additional block tick sublevels, `#arbiterlib:t/regular/blocks` and `#arbiterlib:t/redundant/blocks`, they run as Arbiter blocks.
 
-7. You can add your own welcome message and execute functions on world join, creation, rejoin, etc. See the 
+7. You can add your own welcome message and execute functions on world join, creation, rejoin, etc. See the [JoinMessages](https://github.com/bluffcon/joinmessages) datapack for more info. You can also add your own fun little messages on reload [like so](https://github.com/bluffcon/arbiterlib/blob/main/data/arbiterlib/function/load/message.mcfunction) or [like so](https://github.com/bluffcon/autofisher/blob/master/data/autofisher/function/load.mcfunction#L4) that are visible to creative-mode players only.
 
 
 
@@ -256,7 +259,7 @@ Final structure (example):
     ^ name      ^ description      ^ vers   ^ credits
 ```
 
-3. Translation strings should follow a pattern like `<category>.<namespace>.<item>.<purpose>.<count>`, for example:
+3. Translation strings should follow a pattern like `<category>.<namespace>.<item>.<purpose>.<count>`. Parts of the pattern can be omitted if they are unused or too general for the next pattern step. For example:
 ```json
 {
     "item.<namespace>.<item>": "Apple Item",
@@ -280,11 +283,9 @@ Final structure (example):
 
 # Other
 
-## Mandatory
+1. ArbiterLib and its dependents are recommended to always keep up with the latest version of Minecraft. As soon as a new drop/update comes out, the previous versions won't get updates from ArbiterLib.
 
-1. ArbiterLib and its dependants should always be on the latest version of Minecraft. As soon as a new drop/update comes out, the previous versions become obsolete and won't get updates.
-
-2. [Join the Discord](https://discord.gg/wczBNd8qVE) to get updates on changes in these conventions! (mandatory!!)
+2. [Join the Discord](https://discord.gg/wczBNd8qVE) to get updates on changes in these conventions. Otherwise, check this file often on GitHub
 
 ## Voluntary
 
